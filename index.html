@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html class="dark" lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Fun Burger | Elige siempre Fun · Bogotá</title>
+<meta name="description" content="Fun Burger: hamburguesas, pollo crispy, fundogs y combos en Bogotá. Abierto todos los días de 1:00 pm a 10:30 pm. Pide por WhatsApp."/>
+<link rel="icon" href="images/logo.jpg"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&amp;family=Rubik:wght@700;800;900&amp;family=Space+Grotesk:wght@700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+  html{scroll-behavior:smooth;scroll-padding-top:5rem}
+  html,body{margin:0;padding:0;background:#131313}
+  body{overscroll-behavior:none}
+  .neon-orange{text-shadow:0 0 16px rgba(255,122,26,.9),0 0 38px rgba(255,122,26,.55),0 0 70px rgba(255,122,26,.3)}
+  .map-dark{filter:invert(90%) hue-rotate(180deg) saturate(.8) brightness(.9)}
+</style>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config = {
+  darkMode: "class",
+  theme: { extend: {
+    colors: {
+      "surface":"#131313","surface-container-lowest":"#0e0e0e","surface-container-low":"#1c1b1b",
+      "surface-container":"#201f1f","surface-container-high":"#2a2a2a","surface-container-highest":"#353534",
+      "surface-bright":"#393939","on-surface":"#e5e2e1","on-surface-variant":"#e0c0b1",
+      "outline":"#a78b7d","outline-variant":"#584236",
+      "primary":"#ffb68e","primary-fixed":"#ffdbca","primary-container":"#ff7a1a","on-primary":"#542200",
+      "secondary":"#aec6ff","secondary-container":"#006ceb","on-secondary-container":"#f8f8ff","on-secondary":"#002e6b",
+      "tertiary":"#f6bf22","tertiary-container":"#c89900","tertiary-fixed-dim":"#f6bf22","on-tertiary":"#3f2e00"
+    },
+    spacing: {"gutter":"1.5rem","space-xs":"0.25rem","space-sm":"0.5rem","space-md":"1rem","space-lg":"1.5rem","space-xl":"2.5rem"},
+    fontFamily: {"display":["Rubik"],"headline":["Rubik"],"body":["Plus Jakarta Sans"],"label":["Space Grotesk"]},
+    fontSize: {
+      "display":["56px",{lineHeight:"64px",letterSpacing:"-0.02em",fontWeight:"900"}],
+      "display-mobile":["40px",{lineHeight:"46px",letterSpacing:"-0.01em",fontWeight:"900"}],
+      "headline-lg":["40px",{lineHeight:"48px",letterSpacing:"-0.01em",fontWeight:"800"}],
+      "headline-lg-mobile":["28px",{lineHeight:"34px",fontWeight:"800"}],
+      "headline-sm":["22px",{lineHeight:"30px",fontWeight:"700"}],
+      "body-lg":["18px",{lineHeight:"28px",fontWeight:"500"}],
+      "body-md":["15px",{lineHeight:"24px",fontWeight:"400"}],
+      "body-sm":["13px",{lineHeight:"20px",fontWeight:"400"}],
+      "label-lg":["15px",{lineHeight:"20px",letterSpacing:"0.04em",fontWeight:"700"}],
+      "label-md":["13px",{lineHeight:"18px",letterSpacing:"0.06em",fontWeight:"700"}],
+      "label-sm":["11px",{lineHeight:"14px",letterSpacing:"0.08em",fontWeight:"700"}]
+    }
+  } }
+}</script>
+</head>
+<body class="bg-surface font-body text-body-md text-on-surface min-h-screen selection:bg-primary-container selection:text-white">
+
+<!-- HEADER -->
+<header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.4)]">
+  <div class="h-16 md:h-20 w-full px-4 md:px-gutter max-w-7xl mx-auto flex items-center justify-between gap-space-md">
+    <a href="#inicio" class="flex items-center gap-3">
+      <img alt="Logo Fun Burger" class="h-10 w-10 md:h-12 md:w-12 rounded-full object-cover shadow-[0_0_14px_rgba(255,122,26,0.5)]" src="images/logo.jpg"/>
+      <span class="font-headline text-headline-sm text-primary tracking-tight uppercase">Fun Burger</span>
+    </a>
+    <nav class="hidden lg:flex items-center gap-space-lg">
+      <a class="font-label text-label-md text-on-surface-variant hover:text-primary-container transition-colors uppercase" href="#menu">Menú</a>
+      <a class="font-label text-label-md text-on-surface-variant hover:text-primary-container transition-colors uppercase" href="#combo">Combos</a>
+      <a class="font-label text-label-md text-on-surface-variant hover:text-primary-container transition-colors uppercase" href="#por-que-fun">¿Por qué Fun?</a>
+      <a class="font-label text-label-md text-on-surface-variant hover:text-primary-container transition-colors uppercase" href="#sedes">Sedes</a>
+      <a class="font-label text-label-md text-on-surface-variant hover:text-primary-container transition-colors uppercase" href="#eventos">Eventos</a>
+    </nav>
+    <div class="flex items-center gap-2">
+      <a class="hidden sm:inline-flex items-center gap-space-xs px-space-md py-space-sm rounded-full bg-tertiary text-on-tertiary font-label text-label-md uppercase tracking-wider shadow-[0_0_18px_rgba(246,191,34,0.45)] hover:shadow-[0_0_24px_rgba(246,191,34,0.7)] transition-all" href="https://wa.me/573219873746?text=Hola%20Fun%20Burger!%20Quiero%20hacer%20un%20pedido%20%F0%9F%8D%94" rel="noopener noreferrer" target="_blank">
+        <span class="material-symbols-outlined text-[18px]">chat</span><span>Pide por WhatsApp</span>
+      </a>
+      <button id="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" class="lg:hidden w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface">
+        <span class="material-symbols-outlined">menu</span>
+      </button>
+    </div>
+  </div>
+  <nav id="mobile-menu" class="hidden lg:hidden border-t border-outline-variant/30 bg-surface/95 px-4 pb-4">
+    <a class="block py-3 font-label text-label-lg uppercase text-on-surface border-b border-outline-variant/20" href="#menu">Menú</a>
+    <a class="block py-3 font-label text-label-lg uppercase text-on-surface border-b border-outline-variant/20" href="#combo">Combos</a>
+    <a class="block py-3 font-label text-label-lg uppercase text-on-surface border-b border-outline-variant/20" href="#por-que-fun">¿Por qué Fun?</a>
+    <a class="block py-3 font-label text-label-lg uppercase text-on-surface border-b border-outline-variant/20" href="#sedes">Sedes</a>
+    <a class="block py-3 font-label text-label-lg uppercase text-on-surface" href="#eventos">Eventos</a>
+  </nav>
+</header>
+
+<main id="inicio" class="w-full pt-16 md:pt-20">
+
+<!-- HERO -->
+<section class="relative w-full overflow-hidden bg-surface-container-lowest pt-8 pb-16 md:pt-10 md:pb-28">
+  <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[650px] h-[450px] bg-primary-container/20 rounded-full blur-[120px] pointer-events-none"></div>
+  <div class="absolute top-1/3 -right-24 w-96 h-96 bg-secondary-container/20 rounded-full blur-[100px] pointer-events-none"></div>
+  <div class="max-w-7xl mx-auto px-4 md:px-gutter relative z-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <div class="lg:col-span-7 flex flex-col items-start gap-space-md">
+        <div class="inline-flex items-center gap-space-xs px-4 py-1.5 rounded-full bg-surface-container-high/90 shadow-[0_0_18px_rgba(246,191,34,0.3)]">
+          <span>🍔</span>
+          <span class="font-label text-label-sm uppercase tracking-wider text-tertiary">3 sedes en Bogotá</span>
+        </div>
+        <h1 class="font-display text-display-mobile md:text-display text-primary-fixed uppercase tracking-tight leading-none mt-2 neon-orange">
+          Elige <br class="hidden sm:inline"/>siempre <span class="text-white drop-shadow-[0_0_20px_rgba(47,128,255,0.85)]">Fun</span>
+        </h1>
+        <p class="font-body text-body-lg text-on-surface-variant max-w-xl mt-2">
+          Cualquier momento y cualquier situación son perfectos para disfrutar una Fun Burger. Hamburguesas, pollo crispy, fundogs y combos para compartir.
+        </p>
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <div class="flex items-center gap-1.5 bg-surface-container-high px-3 py-1 rounded-full">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span class="font-label text-label-sm uppercase text-on-surface">Todos los días · 1:00 pm – 10:30 pm</span>
+          </div>
+        </div>
+        <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-space-md pt-4 w-full sm:w-auto">
+          <a class="inline-flex items-center justify-center gap-space-sm px-8 py-4 rounded-full bg-tertiary text-on-tertiary font-label text-label-lg uppercase tracking-wider shadow-[0_0_24px_rgba(246,191,34,0.6)] hover:shadow-[0_0_35px_rgba(246,191,34,0.9)] hover:scale-105 active:scale-95 transition-all" href="https://wa.me/573219873746?text=Hola%20Fun%20Burger!%20Quiero%20hacer%20un%20pedido%20%F0%9F%8D%94" rel="noopener noreferrer" target="_blank">
+            <span class="material-symbols-outlined text-[22px]">chat</span><span>Pedir por WhatsApp</span>
+          </a>
+          <a class="inline-flex items-center justify-center gap-space-xs px-7 py-4 rounded-full bg-surface-container-high text-on-secondary-container font-label text-label-lg uppercase tracking-wider shadow-[0_0_20px_rgba(0,108,235,0.4)] hover:shadow-[0_0_28px_rgba(0,108,235,0.7)] hover:bg-surface-bright transition-all" href="#menu">
+            <span class="material-symbols-outlined text-[20px]">restaurant_menu</span><span>Ver menú</span>
+          </a>
+        </div>
+      </div>
+      <div class="lg:col-span-5 relative flex justify-center items-center">
+        <div class="absolute inset-0 m-auto w-72 h-72 md:w-80 md:h-80 rounded-full bg-gradient-to-tr from-primary-container via-tertiary-container to-secondary-container opacity-40 blur-3xl pointer-events-none"></div>
+        <div class="relative w-full max-w-md aspect-square rounded-3xl overflow-hidden bg-surface-container-high shadow-[0_20px_50px_rgba(0,0,0,0.8)]">
+          <img class="w-full h-full object-cover object-[50%_88%] hover:scale-105 transition-transform duration-700" alt="Fun Crispy: hamburguesa de pollo crispy de Fun Burger" src="images/fun-crispy.jpg"/>
+          <div class="absolute bottom-4 right-4 bg-surface-container-lowest/90 backdrop-blur-md px-3.5 py-1.5 rounded-full shadow-[0_0_15px_rgba(255,122,26,0.6)] flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-primary-container animate-ping"></span>
+            <span class="font-label text-label-sm uppercase tracking-wider text-primary">Fun Crispy · 100% pechuga</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMBO DESTACADO -->
+<section id="combo" class="w-full py-10 px-4 md:px-gutter bg-surface">
+  <div class="max-w-7xl mx-auto">
+    <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-surface-container-high via-surface-container to-surface-container-high shadow-[0_0_35px_rgba(255,122,26,0.35)] p-5 md:p-10">
+      <div class="absolute -top-24 -right-24 w-72 h-72 bg-primary-container/20 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+        <div class="lg:col-span-5">
+          <div class="aspect-[4/3] rounded-2xl overflow-hidden bg-surface-container-lowest shadow-2xl relative">
+            <img class="w-full h-full object-cover object-[50%_55%]" alt="Combo de Fun Burger con hamburguesa, papitas, salsas y gaseosa" src="images/combo-mundial.webp"/>
+            <div class="absolute top-3 left-3 bg-tertiary text-on-tertiary px-3 py-1 rounded-full font-label text-label-sm uppercase tracking-wider shadow-md">⭐ Combo destacado</div>
+          </div>
+        </div>
+        <div class="lg:col-span-7 flex flex-col gap-space-md">
+          <span class="font-label text-label-sm uppercase tracking-widest text-primary-container">¿Carne o pollo? Los dos</span>
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg uppercase text-on-surface tracking-tight">Fun Mixta en Combo</h2>
+          <p class="font-body text-body-md text-on-surface-variant max-w-xl">
+            <span class="text-primary font-bold">Carne de res de 125 g</span> + <span class="text-primary font-bold">pechuga crispy de 125 g</span>, acompañadas de nuestras irresistibles papitas, tu salsa favorita y la bebida que más te guste.
+          </p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-lowest font-body text-body-sm"><span class="text-primary-container">✓</span> Res 125 g + crispy 125 g</span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-lowest font-body text-body-sm"><span class="text-primary-container">✓</span> Papitas</span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-lowest font-body text-body-sm"><span class="text-primary-container">✓</span> Salsa y bebida a tu gusto</span>
+          </div>
+          <div class="pt-3">
+            <a class="inline-flex px-8 py-3.5 rounded-full bg-primary-container text-white font-label text-label-md uppercase tracking-wider shadow-[0_0_20px_rgba(255,122,26,0.6)] hover:shadow-[0_0_30px_rgba(255,122,26,0.9)] hover:scale-105 transition-all" href="https://wa.me/573219873746?text=Hola!%20Quiero%20pedir%20la%20Fun%20Mixta%20en%20Combo%20%F0%9F%94%A5" rel="noopener noreferrer" target="_blank">Pedir este combo</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENÚ -->
+<section id="menu" class="w-full py-16 px-4 md:px-gutter bg-surface-container-lowest">
+  <div class="max-w-7xl mx-auto flex flex-col gap-space-xl">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md">
+      <div>
+        <span class="font-label text-label-sm uppercase tracking-widest text-secondary">Para todos los antojos</span>
+        <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg uppercase text-on-surface tracking-tight mt-1">Nuestro menú</h2>
+        <div class="w-24 h-1.5 bg-gradient-to-r from-primary-container to-tertiary rounded-full mt-2 shadow-[0_0_10px_rgba(255,122,26,0.8)]"></div>
+      </div>
+      <p class="font-body text-body-sm text-on-surface-variant max-w-sm">Precios y disponibilidad en cada sede: pregúntanos por WhatsApp.</p>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+
+      <article class="group flex flex-col bg-surface-container rounded-2xl overflow-hidden shadow-lg hover:shadow-[0_10px_30px_rgba(255,122,26,0.3)] transition-all">
+        <div class="relative aspect-video overflow-hidden bg-surface-container-high">
+          <img class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" alt="Hamburguesa con queso fundido de Fun Burger" src="images/fun-queso.jpg"/>
+          <span class="absolute top-3 right-3 bg-primary-container text-white font-label text-label-sm uppercase px-3 py-1 rounded-full">Clásica</span>
+        </div>
+        <div class="p-6 flex flex-col flex-1 justify-between gap-space-md">
+          <div>
+            <h3 class="font-headline text-headline-sm uppercase group-hover:text-primary transition-colors">Fun Clásica</h3>
+            <p class="font-body text-body-sm text-on-surface-variant mt-2">La de siempre. Mucho queso, mucho sabor y toda la actitud Fun.</p>
+          </div>
+          <a class="self-start inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-surface-container-highest text-primary hover:bg-primary-container hover:text-white transition-all font-label text-label-md uppercase" href="https://wa.me/573219873746?text=Hola!%20Quiero%20pedir%20una%20Fun%20Cl%C3%A1sica" rel="noopener noreferrer" target="_blank"><span class="material-symbols-outlined text-[18px]">add</span>Pedir</a>
+        </div>
+      </article>
+
+      <article class="group flex flex-col bg-surface-container rounded-2xl overflow-hidden shadow-lg hover:shadow-[0_10px_30px_rgba(246,191,34,0.3)] transition-all">
+        <div class="relative aspect-video overflow-hidden bg-surface-container-high">
+          <img class="w-full h-full object-cover object-[50%_62%] group-hover:scale-105 transition-transform duration-500" alt="Fun Glaze, hamburguesa de temporada de Fun Burger" src="images/fun-glaze.webp"/>
+          <span class="absolute top-3 right-3 bg-tertiary text-on-tertiary font-label text-label-sm uppercase px-3 py-1 rounded-full">Tiempo limitado</span>
+        </div>
+        <div class="p-6 flex flex-col flex-1 justify-between gap-space-md">
+          <div>
+            <h3 class="font-headline text-headline-sm uppercase group-hover:text-tertiary transition-colors">Burger de temporada</h3>
+            <p class="font-body text-body-sm text-on-surface-variant mt-2">Fun Blend, Fun Glaze y las que vienen. Ediciones especiales por tiempo limitado: pregunta cuál está disponible.</p>
+          </div>
+          <a class="self-start inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-surface-container-highest text-tertiary hover:bg-tertiary hover:text-on-tertiary transition-all font-label text-label-md uppercase" href="https://wa.me/573219873746?text=Hola!%20%C2%BFCu%C3%A1l%20es%20la%20burger%20de%20temporada%3F" rel="noopener noreferrer" target="_blank"><span class="material-symbols-outlined text-[18px]">add</span>Pedir</a>
+        </div>
+      </article>
+
+      <article class="group flex flex-col bg-surface-container rounded-2xl overflow-hidden shadow-lg hover:shadow-[0_10px_30px_rgba(47,128,255,0.3)] transition-all">
+        <div class="relative aspect-video overflow-hidden bg-surface-container-high">
+          <img class="w-full h-full object-cover object-[50%_45%] group-hover:scale-105 transition-transform duration-500" alt="Fun Crispy con pollo apanado, queso mozzarella y vegetales" src="images/fun-crispy-detalle.jpg"/>
+          <span class="absolute top-3 right-3 bg-secondary-container text-white font-label text-label-sm uppercase px-3 py-1 rounded-full">Pollo crispy</span>
+        </div>
+        <div class="p-6 flex flex-col flex-1 justify-between gap-space-md">
+          <div>
+            <h3 class="font-headline text-headline-sm uppercase group-hover:text-secondary transition-colors">Fun Crispy</h3>
+            <p class="font-body text-body-sm text-on-surface-variant mt-2">Pechuga 100% de pollo apanado, queso mozzarella, vegetales frescos y salsitas de la casa.</p>
+          </div>
+          <a class="self-start inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-surface-container-highest text-secondary hover:bg-secondary-container hover:text-white transition-all font-label text-label-md uppercase" href="https://wa.me/573219873746?text=Hola!%20Quiero%20pedir%20una%20Fun%20Crispy" rel="noopener noreferrer" target="_blank"><span class="material-symbols-outlined text-[18px]">add</span>Pedir</a>
+        </div>
+      </article>
+
+      <article class="group flex flex-col bg-surface-container rounded-2xl overflow-hidden shadow-lg hover:shadow-[0_10px_30px_rgba(255,122,26,0.3)] transition-all">
+        <div class="relative aspect-video overflow-hidden bg-surface-container-high">
+          <img class="w-full h-full object-cover object-[50%_45%] group-hover:scale-105 transition-transform duration-500" alt="Fundogs de Fun Burger" src="images/fundog.jpg"/>
+          <span class="absolute top-3 right-3 bg-primary-container text-white font-label text-label-sm uppercase px-3 py-1 rounded-full">Perros</span>
+        </div>
+        <div class="p-6 flex flex-col flex-1 justify-between gap-space-md">
+          <div>
+            <h3 class="font-headline text-headline-sm uppercase group-hover:text-primary transition-colors">Fundogs</h3>
+            <p class="font-body text-body-sm text-on-surface-variant mt-2">Fundog Clásico y Fundog Especial. Pregunta también por las ediciones de temporada.</p>
+          </div>
+          <a class="self-start inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-surface-container-highest text-primary hover:bg-primary-container hover:text-white transition-all font-label text-label-md uppercase" href="https://wa.me/573219873746?text=Hola!%20Quiero%20pedir%20un%20Fundog" rel="noopener noreferrer" target="_blank"><span class="material-symbols-outlined text-[18px]">add</span>Pedir</a>
+        </div>
+      </article>
+
+      <article class="group flex flex-col bg-surface-container rounded-2xl overflow-hidden shadow-lg hover:shadow-[0_10px_30px_rgba(246,191,34,0.3)] transition-all">
+        <div class="relative aspect-video overflow-hidden bg-surface-container-high">
+          <img class="w-full h-full object-cover object-[50%_60%] group-hover:scale-105 transition-transform duration-500" alt="FunBox con hamburguesas, papas y gaseosa para compartir" src="images/funbox.jpg"/>
+          <span class="absolute top-3 right-3 bg-tertiary text-on-tertiary font-label text-label-sm uppercase px-3 py-1 rounded-full">Para compartir</span>
+        </div>
+        <div class="p-6 flex flex-col flex-1 justify-between gap-space-md">
+          <div>
+            <h3 class="font-headline text-headline-sm uppercase group-hover:text-tertiary transition-colors">FunBox</h3>
+            <p class="font-body text-body-sm text-on-surface-variant mt-2">Ejemplo: 2 Fun Bacon + 2 Fun Clásicas + 4 papas + gaseosa de 1.5 L. Perfecta para el parche.</p>
+          </div>
+          <a class="self-start inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-surface-container-highest text-tertiary hover:bg-tertiary hover:text-on-tertiary transition-all font-label text-label-md uppercase" href="https://wa.me/573219873746?text=Hola!%20Quiero%20pedir%20una%20FunBox" rel="noopener noreferrer" target="_blank"><span class="material-symbols-outlined text-[18px]">add</span>Pedir</a>
+        </div>
+      </article>
+
+      <article class="group flex flex-col bg-surface-container rounded-2xl overflow-hidden shadow-lg hover:shadow-[0_10px_30px_rgba(47,128,255,0.3)] transition-all">
+        <div class="relative aspect-video overflow-hidden bg-surface-container-high">
+          <img class="w-full h-full object-cover object-[50%_40%] group-hover:scale-105 transition-transform duration-500" alt="FunKids de Fun Burger con sorpresa coleccionable" src="images/funkids.jpg"/>
+          <span class="absolute top-3 right-3 bg-secondary-container text-white font-label text-label-sm uppercase px-3 py-1 rounded-full">Niños</span>
+        </div>
+        <div class="p-6 flex flex-col flex-1 justify-between gap-space-md">
+          <div>
+            <h3 class="font-headline text-headline-sm uppercase group-hover:text-secondary transition-colors">FunKids</h3>
+            <p class="font-body text-body-sm text-on-surface-variant mt-2">Hamburguesa, papitas y bebida para los más pequeños, con sorpresa coleccionable de temporada.</p>
+          </div>
+          <a class="self-start inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-surface-container-highest text-secondary hover:bg-secondary-container hover:text-white transition-all font-label text-label-md uppercase" href="https://wa.me/573219873746?text=Hola!%20Quiero%20pedir%20una%20FunKids" rel="noopener noreferrer" target="_blank"><span class="material-symbols-outlined text-[18px]">add</span>Pedir</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ¿POR QUÉ FUN? -->
+<section id="por-que-fun" class="w-full py-16 md:py-20 px-4 md:px-gutter bg-surface relative overflow-hidden">
+  <div class="absolute -bottom-20 right-1/4 w-96 h-96 bg-secondary-container/10 rounded-full blur-3xl pointer-events-none"></div>
+  <div class="max-w-7xl mx-auto flex flex-col gap-space-xl">
+    <div class="text-center max-w-2xl mx-auto flex flex-col items-center gap-2">
+      <span class="font-label text-label-sm uppercase tracking-widest text-primary-container">Lo que nos hace Fun</span>
+      <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg uppercase tracking-tight" style="text-shadow:0 0 25px rgba(47,128,255,0.45)">¿Por qué comer en Fun?</h2>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+      <div class="flex flex-col items-start p-7 md:p-8 rounded-3xl bg-surface-container-high/80 shadow-xl hover:-translate-y-1 transition-transform">
+        <div class="w-14 h-14 rounded-2xl bg-primary-container/20 flex items-center justify-center text-3xl shadow-[0_0_20px_rgba(255,122,26,0.3)] mb-6">🥩</div>
+        <h3 class="font-headline text-headline-sm uppercase mb-3">Res y pollo crispy</h3>
+        <p class="font-body text-body-md text-on-surface-variant">Carne de res, pechuga 100% de pollo apanada y salsitas de la casa. ¿No te decides? Pide la Fun Mixta.</p>
+      </div>
+      <div class="flex flex-col items-start p-7 md:p-8 rounded-3xl bg-surface-container-high/80 shadow-xl hover:-translate-y-1 transition-transform">
+        <div class="w-14 h-14 rounded-2xl bg-tertiary/20 flex items-center justify-center text-3xl shadow-[0_0_20px_rgba(246,191,34,0.3)] mb-6">🔥</div>
+        <h3 class="font-headline text-headline-sm uppercase mb-3">Burgers de temporada</h3>
+        <p class="font-body text-body-md text-on-surface-variant">Fun Blend, Fun Glaze, Fundog Mexicano… Cada temporada llega algo nuevo y por tiempo limitado. Síguenos para no perdértelo.</p>
+      </div>
+      <div class="flex flex-col items-start p-7 md:p-8 rounded-3xl bg-surface-container-high/80 shadow-xl hover:-translate-y-1 transition-transform">
+        <div class="w-14 h-14 rounded-2xl bg-secondary-container/20 flex items-center justify-center text-3xl shadow-[0_0_20px_rgba(0,108,235,0.4)] mb-6">⚡</div>
+        <h3 class="font-headline text-headline-sm uppercase mb-3">Un plan para todos</h3>
+        <p class="font-body text-body-md text-on-surface-variant">FunKids para los peques, FunBox para el parche y fechas especiales que celebramos a lo grande, como Halloween.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEDES -->
+<section id="sedes" class="w-full py-16 md:py-20 px-4 md:px-gutter bg-surface-container-lowest">
+  <div class="max-w-7xl mx-auto flex flex-col gap-space-xl">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md">
+      <div>
+        <span class="font-label text-label-sm uppercase tracking-widest text-tertiary">Ven a parchar con nosotros</span>
+        <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg uppercase tracking-tight mt-1">Nuestras sedes</h2>
+      </div>
+      <p class="font-body text-body-sm text-on-surface-variant max-w-sm">Abiertas todos los días de 1:00 pm a 10:30 pm.</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+      <div class="bg-surface-container rounded-3xl overflow-hidden shadow-xl flex flex-col">
+        <div class="relative h-48">
+          <iframe class="w-full h-full map-dark" loading="lazy" title="Mapa sede principal" src="https://maps.google.com/maps?q=Carrera%2041%20%23%202b-35%2C%20Bogot%C3%A1&amp;z=15&amp;output=embed"></iframe>
+          <span class="absolute top-4 left-4 bg-primary-container text-white px-3 py-1 rounded-full font-label text-label-sm uppercase shadow-md">Sede principal</span>
+        </div>
+        <div class="p-6 flex flex-col gap-3 flex-1">
+          <h3 class="font-headline text-headline-sm uppercase">Sede principal</h3>
+          <p class="font-body text-body-sm text-on-surface-variant flex items-center gap-2"><span class="material-symbols-outlined text-primary text-[18px]">location_on</span>Cra 41 # 2b-35</p>
+        </div>
+        <div class="p-6 pt-0"><a class="w-full py-3 rounded-full bg-surface-container-high hover:bg-primary-container hover:text-white font-label text-label-md uppercase tracking-wider transition-all flex items-center justify-center gap-2" href="https://www.google.com/maps/search/?api=1&amp;query=Carrera%2041%20%23%202b-35%20Bogot%C3%A1" rel="noopener noreferrer" target="_blank"><span class="material-symbols-outlined text-[18px]">directions</span>Cómo llegar</a></div>
+      </div>
+      <div class="bg-surface-container rounded-3xl overflow-hidden shadow-xl flex flex-col">
+        <div class="relative h-48">
+          <iframe class="w-full h-full map-dark" loading="lazy" title="Mapa sede Ciudad Berna" src="https://maps.google.com/maps?q=Calle%2011%20sur%20%23%2012c-64%2C%20Bogot%C3%A1&amp;z=15&amp;output=embed"></iframe>
+          <span class="absolute top-4 left-4 bg-secondary-container text-white px-3 py-1 rounded-full font-label text-label-sm uppercase shadow-md">Sede</span>
+        </div>
+        <div class="p-6 flex flex-col gap-3 flex-1">
+          <h3 class="font-headline text-headline-sm uppercase">Ciudad Berna</h3>
+          <p class="font-body text-body-sm text-on-surface-variant flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-[18px]">location_on</span>Calle 11 sur # 12c-64</p>
+        </div>
+        <div class="p-6 pt-0"><a class="w-full py-3 rounded-full bg-surface-container-high hover:bg-secondary-container hover:text-white font-label text-label-md uppercase tracking-wider transition-all flex items-center justify-center gap-2" href="https://www.google.com/maps/search/?api=1&amp;query=Calle%2011%20sur%20%23%2012c-64%20Bogot%C3%A1" rel="noopener noreferrer" target="_blank"><span class="material-symbols-outlined text-[18px]">directions</span>Cómo llegar</a></div>
+      </div>
+      <div class="bg-surface-container rounded-3xl overflow-hidden shadow-xl flex flex-col">
+        <div class="relative h-48">
+          <iframe class="w-full h-full map-dark" loading="lazy" title="Mapa sede Santa Isabel" src="https://maps.google.com/maps?q=Calle%202%20%23%2027-12%2C%20Bogot%C3%A1&amp;z=15&amp;output=embed"></iframe>
+          <span class="absolute top-4 left-4 bg-tertiary text-on-tertiary px-3 py-1 rounded-full font-label text-label-sm uppercase shadow-md">Sede</span>
+        </div>
+        <div class="p-6 flex flex-col gap-3 flex-1">
+          <h3 class="font-headline text-headline-sm uppercase">Santa Isabel</h3>
+          <p class="font-body text-body-sm text-on-surface-variant flex items-center gap-2"><span class="material-symbols-outlined text-tertiary text-[18px]">location_on</span>Calle 2 # 27-12</p>
+        </div>
+        <div class="p-6 pt-0"><a class="w-full py-3 rounded-full bg-surface-container-high hover:bg-tertiary hover:text-on-tertiary font-label text-label-md uppercase tracking-wider transition-all flex items-center justify-center gap-2" href="https://www.google.com/maps/search/?api=1&amp;query=Calle%202%20%23%2027-12%20Bogot%C3%A1" rel="noopener noreferrer" target="_blank"><span class="material-symbols-outlined text-[18px]">directions</span>Cómo llegar</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTOS -->
+<section id="eventos" class="w-full py-12 px-4 md:px-gutter bg-surface">
+  <div class="max-w-7xl mx-auto">
+    <div class="relative overflow-hidden rounded-3xl bg-surface-container-high p-6 md:p-14 shadow-2xl">
+      <div class="absolute top-0 right-0 w-80 h-80 bg-primary-container/20 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
+        <div class="lg:col-span-7 flex flex-col gap-space-md">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-primary-container/20 text-primary w-fit font-label text-label-sm uppercase"><span>🎉</span> Eventos</div>
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg uppercase tracking-tight">Celebra tu cumple o evento en Fun</h2>
+          <p class="font-body text-body-md text-on-surface-variant max-w-xl">Cumpleaños, reuniones con el parche o el evento de tu empresa. Cuéntanos tu plan y te ayudamos a armarlo.</p>
+          <div class="flex flex-col gap-2 pt-2">
+            <div class="flex items-center gap-3"><span class="w-6 h-6 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center font-bold text-xs">1</span><span>Escríbenos con la fecha y el número de personas</span></div>
+            <div class="flex items-center gap-3"><span class="w-6 h-6 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center font-bold text-xs">2</span><span>Elige la sede o pídelo para llevar en FunBox</span></div>
+            <div class="flex items-center gap-3"><span class="w-6 h-6 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center font-bold text-xs">3</span><span>Te enviamos la cotización por WhatsApp</span></div>
+          </div>
+          <div class="pt-4">
+            <a class="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-tertiary text-on-tertiary font-label text-label-lg uppercase tracking-wider shadow-[0_0_20px_rgba(246,191,34,0.5)] hover:shadow-[0_0_30px_rgba(246,191,34,0.8)] hover:scale-105 transition-all" href="https://wa.me/573219873746?text=Hola!%20Quiero%20cotizar%20un%20cumplea%C3%B1os%20o%20evento%20en%20Fun%20Burger%20%F0%9F%8E%89" rel="noopener noreferrer" target="_blank">🎉 Cotizar por WhatsApp</a>
+          </div>
+        </div>
+        <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+          <div class="aspect-[3/4] rounded-2xl overflow-hidden shadow-lg bg-surface-container"><img class="w-full h-full object-cover" alt="Fachada de una sede de Fun Burger" src="images/sede.jpg"/></div>
+          <div class="aspect-[3/4] rounded-2xl overflow-hidden shadow-lg bg-surface-container translate-y-6"><img class="w-full h-full object-cover object-[50%_70%]" alt="Cliente disfrutando una Fun Burger" src="images/cliente.jpg"/></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PEDIDOS -->
+<section class="w-full py-14 px-4 md:px-gutter bg-surface-container-lowest">
+  <div class="max-w-7xl mx-auto rounded-3xl bg-gradient-to-r from-surface-container via-surface-container-high to-surface-container p-6 md:p-12 shadow-xl">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-8 flex flex-col gap-4">
+        <div class="flex items-center gap-2"><span class="text-2xl">📲</span><span class="font-label text-label-sm uppercase tracking-widest text-primary-container">Pedidos</span></div>
+        <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg uppercase tracking-tight">¿Antojo? Escríbenos y pide tu Fun</h2>
+        <p class="font-body text-body-md text-on-surface-variant max-w-2xl">Haz tu pedido por WhatsApp para recoger en tu sede favorita y pregunta por domicilios en tu zona.</p>
+      </div>
+      <div class="lg:col-span-4 flex lg:justify-end">
+        <a class="w-full lg:w-auto text-center px-8 py-4 rounded-full bg-primary-container text-white font-label text-label-md uppercase tracking-wider shadow-[0_0_20px_rgba(255,122,26,0.6)] hover:shadow-[0_0_30px_rgba(255,122,26,0.9)] hover:scale-105 transition-all" href="https://wa.me/573219873746?text=Hola%20Fun%20Burger!%20Quiero%20hacer%20un%20pedido%20%F0%9F%8D%94" rel="noopener noreferrer" target="_blank">Pedir ahora</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTAGRAM -->
+<section class="w-full py-16 md:py-20 px-4 md:px-gutter bg-surface">
+  <div class="max-w-7xl mx-auto flex flex-col gap-space-xl">
+    <div class="text-center flex flex-col items-center gap-2 max-w-xl mx-auto">
+      <a class="font-headline text-headline-sm uppercase text-secondary hover:underline flex items-center gap-2" href="https://www.instagram.com/funburger.co/" rel="noopener noreferrer" target="_blank"><span class="text-2xl">📸</span> @funburger.co</a>
+      <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg uppercase tracking-tight">El parche en Instagram</h2>
+      <p class="font-body text-body-md text-on-surface-variant">Más de 20 mil funlovers ya nos siguen. Lanzamientos, temporadas y mucho humor.</p>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 md:gap-4">
+      <a class="group relative aspect-square rounded-2xl overflow-hidden bg-surface-container" href="https://www.instagram.com/funburger.co/p/DXcv2_mCTx8/" target="_blank" rel="noopener noreferrer"><img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt="Nueva Fun Glaze" src="images/fun-glaze.webp"/><span class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center material-symbols-outlined text-[28px]">favorite</span></a>
+      <a class="group relative aspect-square rounded-2xl overflow-hidden bg-surface-container" href="https://www.instagram.com/funburger.co/p/DJDhLJVRbGW/" target="_blank" rel="noopener noreferrer"><img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt="Nueva Fun Blend" src="images/fun-blend.jpg"/><span class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center material-symbols-outlined text-[28px]">favorite</span></a>
+      <a class="group relative aspect-square rounded-2xl overflow-hidden bg-surface-container" href="https://www.instagram.com/funburger.co/reel/DZDZzmwxE2I/" target="_blank" rel="noopener noreferrer"><img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt="FunBox" src="images/funbox.jpg"/><span class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center material-symbols-outlined text-[28px]">favorite</span></a>
+      <a class="group relative aspect-square rounded-2xl overflow-hidden bg-surface-container" href="https://www.instagram.com/funburger.co/reel/DXFhuU0iY0U/" target="_blank" rel="noopener noreferrer"><img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt="Fun Crispy" src="images/fun-crispy.jpg"/><span class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center material-symbols-outlined text-[28px]">favorite</span></a>
+      <a class="group relative aspect-square rounded-2xl overflow-hidden bg-surface-container" href="https://www.instagram.com/funburger.co/reel/DM02pq3S1Du/" target="_blank" rel="noopener noreferrer"><img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt="Fundog Mexicano" src="images/fundog.jpg"/><span class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center material-symbols-outlined text-[28px]">favorite</span></a>
+      <a class="group relative aspect-square rounded-2xl overflow-hidden bg-surface-container" href="https://www.instagram.com/funburger.co/reel/DUwLM_BCSzV/" target="_blank" rel="noopener noreferrer"><img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt="Sede Fun Burger" src="images/sede.jpg"/><span class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center material-symbols-outlined text-[28px]">favorite</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="w-full pt-14 pb-24 md:pb-12 px-4 md:px-gutter bg-surface-container-lowest">
+  <div class="max-w-7xl mx-auto flex flex-col gap-10">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
+      <div class="lg:col-span-4 flex flex-col gap-4">
+        <div class="flex items-center gap-3">
+          <img alt="Logo Fun Burger" class="h-12 w-12 rounded-full object-cover" src="images/logo.jpg"/>
+          <span class="font-headline text-headline-sm uppercase text-primary tracking-tight">Fun Burger</span>
+        </div>
+        <p class="font-body text-body-md text-on-surface-variant max-w-sm">Hamburguesas, pollo crispy y fundogs en Bogotá.</p>
+        <span class="font-headline text-lg text-tertiary">Elige siempre Fun 🍔</span>
+      </div>
+      <div class="lg:col-span-3 flex flex-col gap-3">
+        <h4 class="font-label text-label-lg uppercase tracking-wider">Horario</h4>
+        <p class="font-body text-body-md text-on-surface-variant">Todos los días<br/>1:00 pm – 10:30 pm</p>
+      </div>
+      <div class="lg:col-span-3 flex flex-col gap-3">
+        <h4 class="font-label text-label-lg uppercase tracking-wider">WhatsApp</h4>
+        <a class="font-headline text-headline-sm text-primary hover:underline" href="https://wa.me/573219873746" rel="noopener noreferrer" target="_blank">+57 321 987 3746</a>
+        <p class="font-body text-body-sm text-on-surface-variant">Pedidos, información y eventos.</p>
+      </div>
+      <div class="lg:col-span-2 flex flex-col gap-3">
+        <h4 class="font-label text-label-lg uppercase tracking-wider">Síguenos</h4>
+        <a class="font-label text-label-md uppercase text-on-surface-variant hover:text-primary transition-colors" href="https://www.instagram.com/funburger.co/" rel="noopener noreferrer" target="_blank">Instagram</a>
+      </div>
+    </div>
+    <p class="pt-6 border-t border-outline-variant/30 font-body text-body-sm text-outline">© 2026 Fun Burger · Bogotá, Colombia</p>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOTANTE -->
+<a aria-label="Escríbenos por WhatsApp" class="fixed bottom-5 right-5 z-50 w-14 h-14 rounded-full bg-[#25D366] text-[#0e0e0e] flex items-center justify-center shadow-[0_0_24px_rgba(37,211,102,0.6)] hover:scale-105 active:scale-95 transition-all" href="https://wa.me/573219873746?text=Hola%20Fun%20Burger!%20%F0%9F%8D%94" rel="noopener noreferrer" target="_blank">
+  <span class="absolute inset-0 rounded-full animate-ping bg-[#25D366]/40 pointer-events-none"></span>
+  <span class="material-symbols-outlined text-[28px] relative">chat</span>
+</a>
+
+<script>
+  const toggle = document.getElementById('menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  toggle.addEventListener('click', () => {
+    const open = menu.classList.toggle('hidden') === false;
+    toggle.setAttribute('aria-expanded', open);
+    toggle.querySelector('span').textContent = open ? 'close' : 'menu';
+  });
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    menu.classList.add('hidden'); toggle.setAttribute('aria-expanded', false); toggle.querySelector('span').textContent = 'menu';
+  }));
+</script>
+</body>
+</html>
